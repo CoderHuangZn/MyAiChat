@@ -1,0 +1,53 @@
+#端口号信息
+server:
+  port: 8888
+
+#MongoDB配置
+spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/chat_memory
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/demo?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: root
+    password: 123456
+
+#mp配置
+mybatis-plus:
+  configuration:
+    # 开启 SQL 日志打印
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 开启驼峰命名自动映射
+    map-underscore-to-camel-case: true
+
+
+
+#OpenAi大模型配置
+langchain4j:
+  open-ai:
+    chat-model:
+      api-key: ${ANTHROPIC_AUTH_TOKEN}
+      base-url: https://api.deepseek.com/v1
+#      api-key: demo
+#      base-url: http://langchain4j.dev/demo/openai/v1
+      model-name: deepseek-chat
+      log-requests: true
+      log-responses: true
+    streaming-chat-model:
+      api-key: ${ANTHROPIC_AUTH_TOKEN}
+      base-url: https://api.deepseek.com/v1
+      model-name: deepseek-chat
+
+  community:
+    dashscope:
+      embedding-model:
+        api-key: sk-2f8c44a4d43a4b9ea86a0cfa181719e9
+        model-name: text-embedding-v3
+#集成阿里通义千问-通用文本向量
+
+#设置日志打印级别 debug可以看到调用的参数
+logging:
+  level:
+    root: info
+
